@@ -455,4 +455,4 @@ pi
 
 ## الترخيص
 
-أضف ملف `LICENSE` يوضح شروط إعادة استخدام هذا الدليل قبل مشاركة المستودع، مثل اختيار ترخيص مناسب من [Choose a License](https://choosealicense.com/). ترخيص الدليل منفصل عن تراخيص `llama.cpp` وPi وCline وCloudflare وTermux وعن ترخيص كل نموذج GGUF.
+هذا الدليل مرخّص بموجب **MIT License** (انظر ملف [`LICENSE`](./LICENSE)). ترخيص الدليل منفصل عن تراخيص `llama.cpp` وPi وCline وCloudflare وTermux وعن ترخيص كل نموذج GGUF.

@@ -24,7 +24,13 @@ ver() {
   fi
 }
 
-DISTRO="$(. /etc/os-release 2>/dev/null && echo "${PRETTY_NAME:-unknown}" || uname -a)"
+if [ -r /etc/os-release ]; then
+  # shellcheck source=/dev/null
+  . /etc/os-release
+  DISTRO="${PRETTY_NAME:-unknown}"
+else
+  DISTRO="$(uname -a)"
+fi
 LLAMA_VER="$(ver llama-server --version)"
 CLOUDFLARED_VER="$(ver cloudflared --version)"
 NODE_VER="$(ver node --version)"
@@ -96,7 +102,7 @@ fi
 
 section "state directory"
 if sudo test -d /var/lib/llama-healthcheck; then
-  ls -ld /var/lib/llama-healthcheck 2>&1 | tee -a "$REPORT"
+  stat -c "%A %U:%G %n" /var/lib/llama-healthcheck 2>&1 | tee -a "$REPORT"
   mark "state dir /var/lib/llama-healthcheck" "present"
 else
   mark "state dir /var/lib/llama-healthcheck" "MISSING (run timer once)"

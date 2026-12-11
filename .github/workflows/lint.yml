@@ -9,6 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check CRLF
         run: "! grep -rIl --exclude-dir=.git $'\\r' --include='*.md' --include='*.sh' --include='*.service' --include='*.yml' --include='*.yaml' ."
+      - name: ShellCheck
+        run: shellcheck verify.sh
       - name: Markdown lint
         uses: DavidAnson/markdownlint-cli2-action@v25
       - name: Link check

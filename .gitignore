@@ -1,12 +1,11 @@
 # Secrets
 *.key
 *.token
-*api-key*
-*api_key*
 .env
 .env.*
-cloudflared-token*
+api-keys.txt
 tunnel-token*
+cloudflared-token*
 
 # Local config
 models.json

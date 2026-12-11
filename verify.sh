@@ -112,10 +112,10 @@ fi
 
 section "Tunnel (public hostname)"
 if [ -n "${TUNNEL_HOST:-}" ]; then
-  if curl --fail --silent --show-error --max-time 10 "https://${TUNNEL_HOST}/health" >/dev/null 2>&1; then
-    mark "tunnel /health (${TUNNEL_HOST})" "PASS"
+  if curl --fail --silent --show-error --max-time 10 "https:///health" >/dev/null 2>&1; then
+    mark "tunnel /health (hostname from TUNNEL_HOST)" "PASS"
   else
-    mark "tunnel /health (${TUNNEL_HOST})" "FAIL"
+    mark "tunnel /health (hostname from TUNNEL_HOST)" "FAIL"
   fi
 else
   mark "tunnel /health" "SKIPPED (set TUNNEL_HOST=<hostname>)"

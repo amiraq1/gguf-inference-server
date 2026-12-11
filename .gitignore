@@ -1,0 +1,22 @@
+# Secrets
+*.key
+*.token
+.env
+.env.*
+api-keys.txt
+tunnel-token*
+cloudflared-token*
+
+# Local config
+models.json
+.pi/
+
+# Models
+*.gguf
+*.bin
+
+# OS/editor
+.DS_Store
+*.swp
+*.swo
+Thumbs.db

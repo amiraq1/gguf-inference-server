@@ -1,0 +1,25 @@
+name: lint
+on:
+  push:
+  pull_request:
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check CRLF
+        run: "! grep -rIl --exclude-dir=.git $'\\r' --include='*.md' --include='*.sh' --include='*.service' --include='*.yml' --include='*.yaml' ."
+      - name: ShellCheck
+        run: shellcheck verify.sh
+      - name: Markdown lint
+        uses: DavidAnson/markdownlint-cli2-action@v25
+      - name: Link check
+        uses: lycheeverse/lychee-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: >-
+            --no-progress
+            --max-retries 3
+            --exclude '(localhost|127\.0\.0\.1|YOUR_HOSTNAME)'
+            '**/*.md'

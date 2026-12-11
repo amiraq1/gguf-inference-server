@@ -315,7 +315,7 @@ journalctl -u llama-server.service -u cloudflared.service --since today
 
 ## 6. اختبر المصادقة واعرف معرّف النموذج
 
-الاختبار التالي اختياري ويعمل من Termux باستخدام Node.js؛ ثبّت Node.js إذا لم يكن متوفرًا:
+الاختبار التالي اختياري ويعمل من Termux باستخدام Node.js (Node.js ≥ 18 لـ fetch)؛ ثبّت Node.js إذا لم يكن متوفرًا:
 
 ```bash
 pkg install nodejs
@@ -369,6 +369,8 @@ pkg install nodejs git
 npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 pi --version
 ```
+
+> ملاحظة: Pi يتطلب Node.js ≥ 22.19 (Node ≥ 18 يكفي لاختبار fetch أعلاه).
 
 بعد التثبيت، أنشئ مجلد الإعداد:
 
@@ -433,6 +435,12 @@ pi
 
 احفظ الإعدادات، واضغط **Verify** إذا ظهر الزر في نسختك، ثم جرّب طلبًا بسيطًا للقراءة فقط. إذا لم ينجح التحقق، راجع عنوان Base URL (ويجب أن ينتهي بـ`/v1`)، وصحة المفتاح، ومعرّف النموذج. لطلبات البرمجة التي تستخدم أدوات Cline، تحقق أيضًا من توافق النموذج وقالب المحادثة مع استدعاء الأدوات؛ نجاح الاتصال وحده لا يضمن دعم كل قدرات الوكيل.
 
+## 9. قيود معروفة
+
+- هذا الدليل توثيقي؛ لم تُجرَّب أوامره على مضيف فعلي ضمن هذا المستودع. قبل الإنتاج، تحقق من `cloudflared.service` مع `ProtectSystem=strict` (راجع `systemd-analyze verify` و`systemd-analyze security`)، ومن صلاحيات `sudoers`، ومن تشغيل `llama-server` كمستخدم `llama`.
+- واجهة Cline (زر Verify) لم تُختبر هنا؛ اتبع توثيق Cline.
+- قيم `contextWindow` و`maxTokens` في أمثلة Pi أمثلة محافظة وليست توصيات.
+
 ## استكشاف الأخطاء
 
 - **`llama-server` لا يبدأ:** افحص مسار GGUF وصلاحية قراءته للمستخدم `llama`، ثم راجع `journalctl -u llama-server.service` والذاكرة المتاحة.
@@ -455,4 +463,4 @@ pi
 
 ## الترخيص
 
-أضف ملف `LICENSE` يوضح شروط إعادة استخدام هذا الدليل قبل مشاركة المستودع، مثل اختيار ترخيص مناسب من [Choose a License](https://choosealicense.com/). ترخيص الدليل منفصل عن تراخيص `llama.cpp` وPi وCline وCloudflare وTermux وعن ترخيص كل نموذج GGUF.
+هذا الدليل مرخّص بموجب **MIT License** (انظر ملف [`LICENSE`](./LICENSE)). ترخيص الدليل منفصل عن تراخيص `llama.cpp` وPi وCline وCloudflare وTermux وعن ترخيص كل نموذج GGUF.

@@ -9,7 +9,6 @@ set -u
 
 umask 077
 REPORT="$(mktemp /tmp/gguf-verify-report.XXXXXX)"
-trap 'rm -f "$REPORT"' EXIT
 
 log() { printf '%s\n' "$*" | tee -a "$REPORT"; }
 section() { printf '\n== %s ==\n' "$*" | tee -a "$REPORT"; }
